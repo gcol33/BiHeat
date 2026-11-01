@@ -31,14 +31,15 @@ BiHeat supports:
 - **Matrices with different row or column names.**
   [`breed()`](https://gillescolling.com/BiHeat/reference/breed.html)
   aligns the two on their shared names and reports the Pearson and
-  Spearman correlation, RMSE, MAE and the number of missing cells.
+  Spearman correlation, the root mean square error (RMSE), the mean
+  absolute error (MAE) and the number of missing cells.
 - **Split cells inside a ggplot.**
   [`geom_biheat()`](https://gillescolling.com/BiHeat/reference/geom_biheat.html)
   draws the same cells as a layer, so facets, coordinate systems and
   other layers work as usual, and the `fill` scale stays free for them.
 - **Legends for figure assembly.** `bi_legend()` returns the paired
-  colour key as a standalone grob, for figures where the panel is
-  assembled separately.
+  colour key as a standalone grob, a grid graphical object, for figures
+  where the panel is assembled separately.
 
 Other packages draw related displays.
 [corrplot](https://cran.r-project.org/package=corrplot) has
