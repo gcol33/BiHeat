@@ -1,6 +1,6 @@
 # Articles
 
-### Getting started
+### Get started
 
 - [Getting started with
   BiHeat](https://gillescolling.com/BiHeat/articles/biheat.md):
