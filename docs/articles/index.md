@@ -1,10 +1,5 @@
 # Articles
 
-### Get started
-
-- [Getting started with
-  BiHeat](https://gillescolling.com/BiHeat/articles/biheat.md):
-
 ### Going further
 
 - [Styling and

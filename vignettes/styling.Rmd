@@ -84,7 +84,7 @@ biheat(observed, residual,
 ```
 
 The colour a value lands on depends on the range the palette is stretched
-across, which `scale` controls. `vignette("biheat")` covers the choice between
+across, which `scale` controls. `vignette("BiHeat")` covers the choice between
 `"separate"` and `"shared"`.
 
 ### Choosing a pair
@@ -416,7 +416,7 @@ rather than the legend. Moving the legend to the bottom buys back the width.
 
 ## Where to go next
 
-- `vignette("biheat")` covers the clutch, alignment, and the lifecycle.
+- `vignette("BiHeat")` covers the clutch, alignment, and the lifecycle.
 
 - `vignette("geom-biheat")` covers the ggplot2 layer for panels you assemble
   yourself.

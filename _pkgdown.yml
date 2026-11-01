@@ -34,14 +34,7 @@ navbar:
     - search
     - github
     - lightswitch
-  components:
-    intro:
-      text: Get started
-      href: articles/biheat.html
 articles:
-- title: Get started
-  contents:
-  - biheat
 - title: Going further
   navbar: Going further
   contents:

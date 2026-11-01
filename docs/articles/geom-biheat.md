@@ -435,7 +435,7 @@ triangles in the same places.
 
 ## Where to go next
 
-- [`vignette("biheat")`](https://gillescolling.com/BiHeat/articles/biheat.md)
+- [`vignette("BiHeat")`](https://gillescolling.com/BiHeat/articles/BiHeat.md)
   covers the clutch, alignment, and the lifecycle.
 
 - [`vignette("styling")`](https://gillescolling.com/BiHeat/articles/styling.md)

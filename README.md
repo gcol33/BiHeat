@@ -86,7 +86,7 @@ of a cell differ in shade.
 The input is two numeric matrices. Where both carry row or column names,
 they are matched on the names they share; an axis without names on both
 sides is matched by position and needs the same length. [Getting started
-with BiHeat](https://gillescolling.com/BiHeat/articles/biheat.html)
+with BiHeat](https://gillescolling.com/BiHeat/articles/BiHeat.html)
 describes how the matrices are aligned and how missing cells are drawn.
 
 ## Pairing, styling and drawing in steps
@@ -167,7 +167,7 @@ shows faceting, continuous axes and layers drawn on top.
 ## Documentation
 
 Start with [Getting started with
-BiHeat](https://gillescolling.com/BiHeat/articles/biheat.html): from two
+BiHeat](https://gillescolling.com/BiHeat/articles/BiHeat.html): from two
 matrices to a split heatmap, how the matrices are aligned and what
 `plot()` returns.
 

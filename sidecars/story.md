@@ -15,26 +15,26 @@ R users comparing two matrices over the same rows and columns (observed and pred
 - question: how do I show two matrices so cells can be compared directly?
 - answer: `biheat(upper, lower)` splits each cell along a diagonal
 - payoff: one figure, comparison per cell
-- evidence: tests/testthat, vignettes/biheat.Rmd
-- home: vignettes/biheat.Rmd (Getting started with BiHeat)
+- evidence: tests/testthat, vignettes/BiHeat.Rmd
+- home: vignettes/BiHeat.Rmd (Getting started with BiHeat)
 - also: README Usage
 
 ### A2 Pairing, aligning and summarising
 - question: what if row and column names differ, and how close are the matrices?
 - answer: `breed()` aligns on shared names and reports correlation, RMSE, MAE and NA counts; `incubate()` and the verbs adjust rendering
-- home: vignettes/biheat.Rmd
+- home: vignettes/BiHeat.Rmd
 - also: README "Pairing, styling and drawing in steps"
 
 ### A3 Separate or shared scales
 - question: are the two colour scales comparable?
 - answer: `scale = "separate"` (default) or `"shared"`
-- home: vignettes/biheat.Rmd (Separate and shared colour scales)
+- home: vignettes/BiHeat.Rmd (Separate and shared colour scales)
 - also: README "Separate or shared colour scales"
 
 ### A4 Split cells inside a ggplot
 - question: can I use it as a layer with facets and other geoms?
 - answer: `geom_biheat()` on `comes_out()` data; the fill scale stays free
-- home: vignettes/geom-biheat.Rmd (Split cells inside a ggplot)
+- home: vignettes/geom-BiHeat.Rmd (Split cells inside a ggplot)
 - also: README "Split cells inside a ggplot"
 
 ## Non-goals

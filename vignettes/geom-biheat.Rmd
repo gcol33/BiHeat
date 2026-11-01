@@ -361,7 +361,7 @@ in the same places.
 
 ## Where to go next
 
-- `vignette("biheat")` covers the clutch, alignment, and the lifecycle.
+- `vignette("BiHeat")` covers the clutch, alignment, and the lifecycle.
 
 - `vignette("styling")` covers palettes, cell geometry, ordering, and the
   legend as `incubate()` options.

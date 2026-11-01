@@ -28,9 +28,8 @@ First release.
   bundles a pair of gradient palettes;
   [`theme_biheat()`](https://gillescolling.com/BiHeat/reference/theme_biheat.md)
   supplies a minimal heatmap theme.
-- Three vignettes:
-  [`vignette("biheat")`](https://gillescolling.com/BiHeat/articles/biheat.md)
-  for the clutch, alignment, and the lifecycle,
+- Three vignettes: `vignette("biheat")` for the clutch, alignment, and
+  the lifecycle,
   [`vignette("styling")`](https://gillescolling.com/BiHeat/articles/styling.md)
   for the rendering options, and
   [`vignette("geom-biheat")`](https://gillescolling.com/BiHeat/articles/geom-biheat.md)

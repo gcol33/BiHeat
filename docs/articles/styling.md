@@ -92,7 +92,7 @@ biheat(observed, residual,
 
 The colour a value lands on depends on the range the palette is
 stretched across, which `scale` controls.
-[`vignette("biheat")`](https://gillescolling.com/BiHeat/articles/biheat.md)
+[`vignette("BiHeat")`](https://gillescolling.com/BiHeat/articles/BiHeat.md)
 covers the choice between `"separate"` and `"shared"`.
 
 ### Choosing a pair
@@ -520,7 +520,7 @@ bottom buys back the width.
 
 ## Where to go next
 
-- [`vignette("biheat")`](https://gillescolling.com/BiHeat/articles/biheat.md)
+- [`vignette("BiHeat")`](https://gillescolling.com/BiHeat/articles/BiHeat.md)
   covers the clutch, alignment, and the lifecycle.
 
 - [`vignette("geom-biheat")`](https://gillescolling.com/BiHeat/articles/geom-biheat.md)

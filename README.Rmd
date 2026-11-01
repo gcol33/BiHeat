@@ -63,7 +63,7 @@ biheat(observed, predicted)
 
 The first matrix fills the upper triangle (white to red) and the second the lower triangle (white to blue). Where the two disagree, the halves of a cell differ in shade.
 
-The input is two numeric matrices. Where both carry row or column names, they are matched on the names they share; an axis without names on both sides is matched by position and needs the same length. [Getting started with BiHeat](https://gillescolling.com/BiHeat/articles/biheat.html) describes how the matrices are aligned and how missing cells are drawn.
+The input is two numeric matrices. Where both carry row or column names, they are matched on the names they share; an axis without names on both sides is matched by position and needs the same length. [Getting started with BiHeat](https://gillescolling.com/BiHeat/articles/BiHeat.html) describes how the matrices are aligned and how missing cells are drawn.
 
 ## Pairing, styling and drawing in steps
 
@@ -117,7 +117,7 @@ Each triangle carries its own gradient, so neither uses the `fill` scale, which 
 
 ## Documentation
 
-Start with [Getting started with BiHeat](https://gillescolling.com/BiHeat/articles/biheat.html): from two matrices to a split heatmap, how the matrices are aligned and what `plot()` returns.
+Start with [Getting started with BiHeat](https://gillescolling.com/BiHeat/articles/BiHeat.html): from two matrices to a split heatmap, how the matrices are aligned and what `plot()` returns.
 
 - [Styling and layout](https://gillescolling.com/BiHeat/articles/styling.html): palettes, printed values, cell geometry and row and column order.
 - [Split cells inside a ggplot](https://gillescolling.com/BiHeat/articles/geom-biheat.html): the `geom_biheat()` layer with facets, continuous axes and other layers.
