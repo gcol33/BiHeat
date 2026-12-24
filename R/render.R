@@ -53,6 +53,10 @@ render_clutch <- function(x) {
   if (is.null(grid_colour)) grid_colour <- NA
   grid_lw <- cfg$grid_linewidth %||% 0
 
+  # Every cell owns a unit slot and is drawn `inset` short of its edges, so
+  # padding the outermost vertices by `inset` ends the panel on the slot grid.
+  slot_expansion <- ggplot2::expansion(add = inset)
+
   p <- ggplot2::ggplot() +
     ggplot2::geom_polygon(
       data    = upper_df,
@@ -94,12 +98,12 @@ render_clutch <- function(x) {
     ggplot2::scale_x_continuous(
       breaks = seq_along(col_levels),
       labels = col_levels,
-      expand = ggplot2::expansion(add = 0.5 - inset / 2)
+      expand = slot_expansion
     ) +
     ggplot2::scale_y_continuous(
       breaks = -seq_along(row_levels),
       labels = row_levels,
-      expand = ggplot2::expansion(add = 0.5 - inset / 2)
+      expand = slot_expansion
     ) +
     theme_biheat() +
     ggplot2::theme(

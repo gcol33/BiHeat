@@ -147,3 +147,13 @@ test_that("comparison statistics use the cells that are finite on both sides", {
   expect_equal(attr(plot(swapped, scale = "shared"), "clutch_spec")$lower_range,
                c(0, 9))
 })
+
+test_that("the panel ends on the edge of the outermost cell slots", {
+  m <- matrix(1:12, 3, 4)
+  for (inset in c(0, 0.04, 0.2)) {
+    p <- plot(breed(m, m), legend_position = "none", cell_inset = inset)
+    params <- ggplot2::ggplot_build(p)$layout$panel_params[[1L]]
+    expect_equal(params$x.range, c(0.5, 4.5))
+    expect_equal(params$y.range, c(-3.5, -0.5))
+  }
+})
