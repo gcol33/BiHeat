@@ -3486,6 +3486,8 @@ vector stops the call and every row stays in the panel:</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/biheat.html">biheat</a></span><span class="op">(</span><span class="va">observed</span>, <span class="va">predicted</span>, row_order <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> `row_order` must be a permutation of the clutch's row labels.</span></span></code></pre></div>
+<p>The labels also have to be unique on the axis being ordered. When
+some repeat, the error lists them.</p>
 </div>
 <div class="section level2">
 <h2 id="the-legend">The legend<a class="anchor" aria-label="anchor" href="#the-legend"></a>

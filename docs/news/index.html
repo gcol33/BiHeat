@@ -76,7 +76,9 @@
 <li>
 <code><a href="../reference/breed.html">breed()</a></code>, <code><a href="../reference/incubate.html">incubate()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> expose the same drawing as a three-stage lifecycle around a <code>clutch</code> object, which carries the aligned matrices, a tidy long form, and comparison statistics.</li>
 <li>
-<code><a href="../reference/breed.html">breed()</a></code> aligns the two matrices on shared row and column names and records what was dropped. Names that are <code>NA</code> or empty align like any other name; duplicated names are kept when both name vectors are identical and raise an error otherwise.</li>
+<code><a href="../reference/breed.html">breed()</a></code> aligns the two matrices on shared row and column names and records what was dropped. Names that are <code>NA</code> or empty align like any other name. Repeated names are kept when both name vectors are identical; otherwise a repeated name that both matrices share raises an error, and one that only a single matrix carries is dropped and reported.</li>
+<li>
+<code>row_order</code> and <code>col_order</code> take a permutation of the labels and name the repeated ones when an axis has labels that are not unique.</li>
 <li>The comparison statistics of a clutch use the cells whose two values are both finite. <code>meta$n_na</code> and <code>meta$n_infinite</code> count the remaining cells, and the value ranges in <code>meta</code> cover finite values only. <code>NA</code> values are drawn in <code>na_colour</code>; <code>-Inf</code> and <code>Inf</code> take the two ends of the palette.</li>
 <li>The panel of <code><a href="../reference/biheat.html">biheat()</a></code> ends at the edge of the outermost cells, so the axis labels sit next to the rows and columns they name.</li>
 <li>

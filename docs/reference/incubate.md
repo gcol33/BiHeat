@@ -99,7 +99,8 @@ incubate(
 - row_order, col_order:
 
   Optional character vectors giving manual row / column orders. Must be
-  permutations of the clutch's row / column labels.
+  permutations of the clutch's row / column labels, which have to be
+  unique on that axis.
 
 - xlab, ylab, title:
 

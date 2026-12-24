@@ -21,7 +21,7 @@
 <url><loc>https://gillescolling.com/BiHeat/reference/breed.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/build_triangles.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/check_range.html</loc></url>
-<url><loc>https://gillescolling.com/BiHeat/reference/check_unique_names.html</loc></url>
+<url><loc>https://gillescolling.com/BiHeat/reference/check_shared_names.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/clutch_defaults.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/comes_out.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/compare_pair.html</loc></url>
@@ -34,6 +34,7 @@
 <url><loc>https://gillescolling.com/BiHeat/reference/index.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/inject_key_glyph.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/key_glyph_grob.html</loc></url>
+<url><loc>https://gillescolling.com/BiHeat/reference/list_names.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/map_colour.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/nice_axis.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/palettes.html</loc></url>
@@ -43,6 +44,7 @@
 <url><loc>https://gillescolling.com/BiHeat/reference/print.clutch.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/print.palettes.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/render_clutch.html</loc></url>
+<url><loc>https://gillescolling.com/BiHeat/reference/repeated_names.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/resize_to_content.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/safe_range.html</loc></url>
 <url><loc>https://gillescolling.com/BiHeat/reference/squish_all.html</loc></url>

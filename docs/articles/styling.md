@@ -323,6 +323,9 @@ biheat(observed, predicted, row_order = c("A", "B"))
 #> ! `row_order` must be a permutation of the clutch's row labels.
 ```
 
+The labels also have to be unique on the axis being ordered. When some
+repeat, the error lists them.
+
 ## The legend
 
 `legend_position` takes `"right"` (the default), `"bottom"`, or

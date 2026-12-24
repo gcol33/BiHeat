@@ -61,9 +61,10 @@ Alignment rules (`align = "intersect"`, the default):
 
 - No overlap on a named axis: error.
 
-- Duplicated names on an axis where the two name vectors differ: error,
-  since a name no longer identifies one row or column. Identical name
-  vectors are kept as they are.
+- A name that both matrices share and that occurs more than once on
+  either side: error, since it no longer identifies one row or column.
+  Repeated names that only one matrix carries are dropped and reported
+  like any other, and identical name vectors are kept as they are.
 
 Pass `align = "by_position"` to skip the name-based logic entirely and
 require identical shape.

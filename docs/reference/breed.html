@@ -134,9 +134,10 @@ each side. The clutch remembers which rows / columns were dropped.</p></li>
 <li><p>Only one side carries names on a given axis, or neither does:
 that axis is aligned by position, which requires identical length.</p></li>
 <li><p>No overlap on a named axis: error.</p></li>
-<li><p>Duplicated names on an axis where the two name vectors differ: error,
-since a name no longer identifies one row or column. Identical name
-vectors are kept as they are.</p></li>
+<li><p>A name that both matrices share and that occurs more than once on either
+side: error, since it no longer identifies one row or column. Repeated
+names that only one matrix carries are dropped and reported like any
+other, and identical name vectors are kept as they are.</p></li>
 </ul><p>Pass <code>align = "by_position"</code> to skip the name-based logic entirely and
 require identical shape.</p>
 <p>The statistics in <code>meta</code> use the cells whose two values are both finite.
