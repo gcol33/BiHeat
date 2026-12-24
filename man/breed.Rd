@@ -44,6 +44,9 @@ each side. The clutch remembers which rows / columns were dropped.
 \item Only one side carries names on a given axis, or neither does:
 that axis is aligned by position, which requires identical length.
 \item No overlap on a named axis: error.
+\item Duplicated names on an axis where the two name vectors differ: error,
+since a name no longer identifies one row or column. Identical name
+vectors are kept as they are.
 }
 
 Pass \code{align = "by_position"} to skip the name-based logic entirely and

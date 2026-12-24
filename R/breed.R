@@ -15,6 +15,9 @@
 #' * Only one side carries names on a given axis, or neither does:
 #'   that axis is aligned by position, which requires identical length.
 #' * No overlap on a named axis: error.
+#' * Duplicated names on an axis where the two name vectors differ: error,
+#'   since a name no longer identifies one row or column. Identical name
+#'   vectors are kept as they are.
 #'
 #' Pass `align = "by_position"` to skip the name-based logic entirely and
 #' require identical shape.
@@ -117,6 +120,14 @@ align_matrices <- function(a, b, align = c("intersect", "by_position")) {
   orig_rn_a <- rownames(a); orig_rn_b <- rownames(b)
   orig_cn_a <- colnames(a); orig_cn_b <- colnames(b)
 
+  # Identical name vectors already line up, and positional alignment keeps
+  # rows or columns that share a label.
+  both_rn <- both_rn && !identical(orig_rn_a, orig_rn_b)
+  both_cn <- both_cn && !identical(orig_cn_a, orig_cn_b)
+
+  if (both_rn) check_unique_names(orig_rn_a, orig_rn_b, "row")
+  if (both_cn) check_unique_names(orig_cn_a, orig_cn_b, "column")
+
   rn <- if (both_rn) intersect(orig_rn_a, orig_rn_b) else NULL
   cn <- if (both_cn) intersect(orig_cn_a, orig_cn_b) else NULL
 
@@ -150,6 +161,17 @@ align_matrices <- function(a, b, align = c("intersect", "by_position")) {
   )
 }
 
+#' Reject duplicated names on an axis that is aligned by name
+#' @keywords internal
+check_unique_names <- function(names_a, names_b, what) {
+  dup <- unique(c(names_a[duplicated(names_a)], names_b[duplicated(names_b)]))
+  if (length(dup) == 0L) return(invisible(NULL))
+  stop_biheat(sprintf(
+    "Duplicated %s names (%s) cannot be aligned by name; make them unique or use `align = \"by_position\"`.",
+    what, paste(utils::head(dup, 3L), collapse = ", ")
+  ))
+}
+
 #' Comparison statistics between two aligned matrices
 #' @keywords internal
 compare_pair <- function(a, b) {
@@ -165,7 +187,7 @@ compare_pair <- function(a, b) {
   if (sum(finite) >= 2L) {
     av <- as.vector(a)[as.vector(finite)]
     bv <- as.vector(b)[as.vector(finite)]
-    out$pearson  <- stats::cor(av, bv)
+    out$pearson  <- suppressWarnings(stats::cor(av, bv))
     out$spearman <- suppressWarnings(stats::cor(av, bv, method = "spearman"))
     out$rmse     <- sqrt(mean((av - bv) ^ 2))
     out$mae      <- mean(abs(av - bv))
