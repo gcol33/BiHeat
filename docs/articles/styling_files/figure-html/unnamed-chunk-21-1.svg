@@ -190,7 +190,7 @@
 <polygon points='26.02,333.46 26.02,368.90 61.45,368.90 ' style='stroke-width: 0.60; stroke: #FFFFFF; fill: #502BFF;' />
 <line x1='50.82' y1='341.26' x2='74.21' y2='337.01' style='stroke-width: 0.45; stroke: #4D4D4D;' />
 <line x1='74.21' y1='337.01' x2='79.88' y2='337.01' style='stroke-width: 0.45; stroke: #4D4D4D;' />
-<line x1='36.65' y1='361.10' x2='74.21' y2='365.35' style='stroke-width: 0.45; stroke: #4D4D4D;' />
+<line class='preserve-color' x1='36.65' y1='361.10' x2='74.21' y2='365.35' style='stroke-width: 0.45; stroke: #4D4D4D;' />
 <line x1='74.21' y1='365.35' x2='79.88' y2='365.35' style='stroke-width: 0.45; stroke: #4D4D4D;' />
 <text x='82.71' y='335.49' style='font-size: 1em; font-weight: bold;fill: #FF3E22; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>observed</text>
 <text x='82.71' y='344.97' style='font-size: 0.8em;fill: #FF3E22; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>(upper)</text>

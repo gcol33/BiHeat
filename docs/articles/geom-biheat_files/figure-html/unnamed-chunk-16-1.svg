@@ -139,11 +139,11 @@
 <polygon points='366.46,148.49 366.46,189.66 411.24,189.66 ' style='stroke-width: 0.85; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #2D14FF;' />
 <polygon points='366.46,193.24 366.46,234.41 411.24,234.41 ' style='stroke-width: 0.85; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #F4ECFF;' />
 <polygon points='366.46,237.99 366.46,279.17 411.24,279.17 ' style='stroke-width: 0.85; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D1B4FF;' />
-<text x='340.18' y='37.67' text-anchor='middle' style='font-size: 0.797em; font-weight: bold; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>-0.36</text>
-<text x='388.85' y='171.92' text-anchor='middle' style='font-size: 0.797em; font-weight: bold; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>-0.33</text>
-<text x='291.50' y='82.42' text-anchor='middle' style='font-size: 0.797em; font-weight: bold; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>-0.3</text>
-<text x='388.85' y='37.67' text-anchor='middle' style='font-size: 0.797em; font-weight: bold; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>0.27</text>
-<text x='48.14' y='171.92' text-anchor='middle' style='font-size: 0.797em; font-weight: bold; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>0.22</text>
+<text class='preserve-color' x='340.18' y='37.67' text-anchor='middle' style='font-size: 0.797em; font-weight: bold; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>-0.36</text>
+<text class='preserve-color' x='388.85' y='171.92' text-anchor='middle' style='font-size: 0.797em; font-weight: bold; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>-0.33</text>
+<text class='preserve-color' x='291.50' y='82.42' text-anchor='middle' style='font-size: 0.797em; font-weight: bold; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>-0.3</text>
+<text class='preserve-color' x='388.85' y='37.67' text-anchor='middle' style='font-size: 0.797em; font-weight: bold; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>0.27</text>
+<text class='preserve-color' x='48.14' y='171.92' text-anchor='middle' style='font-size: 0.797em; font-weight: bold; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>0.22</text>
 </g>
 <g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwzMjQuMDA=)'>
 <text x='14.00' y='261.57' text-anchor='end' style='font-size: 0.836em;fill: #4D4D4D; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;'>F</text>

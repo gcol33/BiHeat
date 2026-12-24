@@ -76,6 +76,10 @@
 <li>
 <code><a href="../reference/breed.html">breed()</a></code>, <code><a href="../reference/incubate.html">incubate()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> expose the same drawing as a three-stage lifecycle around a <code>clutch</code> object, which carries the aligned matrices, a tidy long form, and comparison statistics.</li>
 <li>
+<code><a href="../reference/breed.html">breed()</a></code> aligns the two matrices on shared row and column names and records what was dropped. Names that are <code>NA</code> or empty align like any other name; duplicated names are kept when both name vectors are identical and raise an error otherwise.</li>
+<li>The comparison statistics of a clutch use the cells whose two values are both finite. <code>meta$n_na</code> and <code>meta$n_infinite</code> count the remaining cells, and the value ranges in <code>meta</code> cover finite values only. <code>NA</code> values are drawn in <code>na_colour</code>; <code>-Inf</code> and <code>Inf</code> take the two ends of the palette.</li>
+<li>The panel of <code><a href="../reference/biheat.html">biheat()</a></code> ends at the edge of the outermost cells, so the axis labels sit next to the rows and columns they name.</li>
+<li>
 <code><a href="../reference/switch_sides.html">switch_sides()</a></code>, <code><a href="../reference/straighten.html">straighten()</a></code>, <code><a href="../reference/bothways.html">bothways()</a></code> and <code><a href="../reference/comes_out.html">comes_out()</a></code> operate clutch-in, clutch-out.</li>
 <li>
 <code><a href="../reference/geom_biheat.html">geom_biheat()</a></code> draws split cells as a ggplot2 layer. Each triangle carries its own gradient, leaving the <code>fill</code> scale free for other layers.</li>

@@ -13,6 +13,20 @@ First release.
   the same drawing as a three-stage lifecycle around a `clutch` object,
   which carries the aligned matrices, a tidy long form, and comparison
   statistics.
+- [`breed()`](https://gillescolling.com/BiHeat/reference/breed.md)
+  aligns the two matrices on shared row and column names and records
+  what was dropped. Names that are `NA` or empty align like any other
+  name; duplicated names are kept when both name vectors are identical
+  and raise an error otherwise.
+- The comparison statistics of a clutch use the cells whose two values
+  are both finite. `meta$n_na` and `meta$n_infinite` count the remaining
+  cells, and the value ranges in `meta` cover finite values only. `NA`
+  values are drawn in `na_colour`; `-Inf` and `Inf` take the two ends of
+  the palette.
+- The panel of
+  [`biheat()`](https://gillescolling.com/BiHeat/reference/biheat.md)
+  ends at the edge of the outermost cells, so the axis labels sit next
+  to the rows and columns they name.
 - [`switch_sides()`](https://gillescolling.com/BiHeat/reference/switch_sides.md),
   [`straighten()`](https://gillescolling.com/BiHeat/reference/straighten.md),
   [`bothways()`](https://gillescolling.com/BiHeat/reference/bothways.md)

@@ -2,9 +2,10 @@
 
 Combines two matrices into a `clutch`: aligns them on overlapping row /
 column names when both carry dimnames, computes a compact set of
-comparison statistics (Pearson and Spearman correlations, RMSE, MAE, NA
-counts, value ranges), and stores the aligned matrices alongside a tidy
-long form. The result is the canonical BiHeat input — pass it to
+comparison statistics (Pearson and Spearman correlations, RMSE, MAE,
+counts of `NA` and infinite cells, value ranges), and stores the aligned
+matrices alongside a tidy long form. The result is the canonical BiHeat
+input — pass it to
 [`incubate()`](https://gillescolling.com/BiHeat/reference/incubate.md)
 to set rendering options and then to
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) to draw, or
@@ -60,8 +61,19 @@ Alignment rules (`align = "intersect"`, the default):
 
 - No overlap on a named axis: error.
 
+- Duplicated names on an axis where the two name vectors differ: error,
+  since a name no longer identifies one row or column. Identical name
+  vectors are kept as they are.
+
 Pass `align = "by_position"` to skip the name-based logic entirely and
 require identical shape.
+
+The statistics in `meta` use the cells whose two values are both finite.
+`meta$n_na` counts the cells with an `NA` or `NaN` on either side,
+`meta$n_infinite` the remaining cells with `-Inf` or `Inf`, and
+`meta$upper_range`, `meta$lower_range` and `meta$shared_range` are the
+ranges of the finite values, which are also the ranges the colour scales
+are stretched across.
 
 ## See also
 

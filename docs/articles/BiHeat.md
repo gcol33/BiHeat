@@ -116,10 +116,11 @@ Pearson and Spearman correlation, RMSE, and MAE. Those sit in
 ``` r
 
 str(clutch$meta)
-#> List of 10
+#> List of 11
 #>  $ n_cells     : int 48
 #>  $ n_finite    : int 48
 #>  $ n_na        : int 0
+#>  $ n_infinite  : int 0
 #>  $ upper_range : num [1:2] 0.0134 0.9919
 #>  $ lower_range : num [1:2] -0.000584 1.154483
 #>  $ shared_range: num [1:2] -0.000584 1.154483
