@@ -157,3 +157,31 @@ test_that("the panel ends on the edge of the outermost cell slots", {
     expect_equal(params$y.range, c(-3.5, -0.5))
   }
 })
+
+test_that("repeated names only one matrix carries are dropped and reported", {
+  a <- matrix(1:8, 4, 2,
+              dimnames = list(c("A", "B", "unk", "unk"), c("x", "y")))
+  b <- a[c("B", "A"), ] * 10
+
+  cl <- breed(a, b)
+  expect_equal(cl$upper, a[c("A", "B"), ])
+  expect_equal(cl$lower, a[c("A", "B"), ] * 10)
+  expect_equal(cl$align_report$rows_dropped_a, c("unk", "unk"))
+  expect_output(print(cl), "dropped: 2 rows, 0 cols")
+
+  flipped <- breed(t(b), t(a))
+  expect_equal(flipped$align_report$cols_dropped_b, c("unk", "unk"))
+
+  # A repeat on one side is ambiguous as soon as the other side has the name.
+  expect_error(breed(a, rbind(b, unk = 0)), "Duplicated row names \\(unk\\)")
+})
+
+test_that("a manual order on repeated labels names those labels", {
+  a <- matrix(1:6, 3, 2, dimnames = list(c("A", "A", "B"), c("x", "x")))
+  cl <- breed(a, a)
+  expect_error(plot(cl, row_order = c("B", "A", "A")),
+               "`row_order` needs unique row labels.*\\(A\\)")
+  expect_error(plot(cl, col_order = c("x", "x")),
+               "`col_order` needs unique column labels.*\\(x\\)")
+  expect_equal(list_names(c("a", NA, "", "d")), "a, NA, \"\", ...")
+})

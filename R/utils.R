@@ -6,6 +6,21 @@ stop_biheat <- function(...) {
   stop(paste0(...), call. = FALSE)
 }
 
+#' Names that occur more than once, each listed once
+#' @keywords internal
+repeated_names <- function(x) {
+  unique(x[duplicated(x)])
+}
+
+#' List names for an error message, shortened after the third
+#' @keywords internal
+list_names <- function(x) {
+  shown <- utils::head(x, 3L)
+  shown[!is.na(shown) & shown == ""] <- "\"\""
+  if (length(x) > 3L) shown <- c(shown, "...")
+  paste(shown, collapse = ", ")
+}
+
 #' Range of the finite values in a numeric vector
 #'
 #' `NA`, `NaN` and infinite values are left out, so the result can always

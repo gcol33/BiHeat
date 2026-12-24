@@ -15,9 +15,10 @@
 #' * Only one side carries names on a given axis, or neither does:
 #'   that axis is aligned by position, which requires identical length.
 #' * No overlap on a named axis: error.
-#' * Duplicated names on an axis where the two name vectors differ: error,
-#'   since a name no longer identifies one row or column. Identical name
-#'   vectors are kept as they are.
+#' * A name that both matrices share and that occurs more than once on either
+#'   side: error, since it no longer identifies one row or column. Repeated
+#'   names that only one matrix carries are dropped and reported like any
+#'   other, and identical name vectors are kept as they are.
 #'
 #' Pass `align = "by_position"` to skip the name-based logic entirely and
 #' require identical shape.
@@ -132,9 +133,6 @@ align_matrices <- function(a, b, align = c("intersect", "by_position")) {
   both_rn <- both_rn && !identical(orig_rn_a, orig_rn_b)
   both_cn <- both_cn && !identical(orig_cn_a, orig_cn_b)
 
-  if (both_rn) check_unique_names(orig_rn_a, orig_rn_b, "row")
-  if (both_cn) check_unique_names(orig_cn_a, orig_cn_b, "column")
-
   rn <- if (both_rn) intersect(orig_rn_a, orig_rn_b) else NULL
   cn <- if (both_cn) intersect(orig_cn_a, orig_cn_b) else NULL
 
@@ -144,6 +142,9 @@ align_matrices <- function(a, b, align = c("intersect", "by_position")) {
   if (both_cn && length(cn) == 0L) {
     stop_biheat("No overlapping column names between `a` and `b`.")
   }
+
+  if (both_rn) check_shared_names(rn, orig_rn_a, orig_rn_b, "row")
+  if (both_cn) check_shared_names(cn, orig_cn_a, orig_cn_b, "column")
 
   # Selected by position: a name that is `NA` or empty identifies its row or
   # column like any other, but cannot be used as a character subscript.
@@ -162,22 +163,26 @@ align_matrices <- function(a, b, align = c("intersect", "by_position")) {
       mode           = "intersect",
       rows_kept      = nrow(a),
       cols_kept      = ncol(a),
-      rows_dropped_a = if (both_rn) setdiff(orig_rn_a, rn) else character(),
-      rows_dropped_b = if (both_rn) setdiff(orig_rn_b, rn) else character(),
-      cols_dropped_a = if (both_cn) setdiff(orig_cn_a, cn) else character(),
-      cols_dropped_b = if (both_cn) setdiff(orig_cn_b, cn) else character()
+      rows_dropped_a = if (both_rn) orig_rn_a[!orig_rn_a %in% rn] else character(),
+      rows_dropped_b = if (both_rn) orig_rn_b[!orig_rn_b %in% rn] else character(),
+      cols_dropped_a = if (both_cn) orig_cn_a[!orig_cn_a %in% cn] else character(),
+      cols_dropped_b = if (both_cn) orig_cn_b[!orig_cn_b %in% cn] else character()
     )
   )
 }
 
-#' Reject duplicated names on an axis that is aligned by name
+#' Reject shared names that occur more than once on an axis
+#'
+#' `shared` holds the names both matrices carry. Repeats of any other name do
+#' not matter here, because all of its rows or columns are dropped.
+#'
 #' @keywords internal
-check_unique_names <- function(names_a, names_b, what) {
-  dup <- unique(c(names_a[duplicated(names_a)], names_b[duplicated(names_b)]))
+check_shared_names <- function(shared, names_a, names_b, what) {
+  dup <- intersect(shared, c(repeated_names(names_a), repeated_names(names_b)))
   if (length(dup) == 0L) return(invisible(NULL))
   stop_biheat(sprintf(
     "Duplicated %s names (%s) cannot be aligned by name; make them unique or use `align = \"by_position\"`.",
-    what, paste(utils::head(dup, 3L), collapse = ", ")
+    what, list_names(dup)
   ))
 }
 
@@ -225,8 +230,8 @@ print.clutch <- function(x, ...) {
   cat("  align: ", x$align_report$mode,
       "  (", x$align_report$rows_kept, " rows x ", x$align_report$cols_kept, " cols kept)\n",
       sep = "")
-  rd <- length(union(x$align_report$rows_dropped_a, x$align_report$rows_dropped_b))
-  cd <- length(union(x$align_report$cols_dropped_a, x$align_report$cols_dropped_b))
+  rd <- length(x$align_report$rows_dropped_a) + length(x$align_report$rows_dropped_b)
+  cd <- length(x$align_report$cols_dropped_a) + length(x$align_report$cols_dropped_b)
   if (rd + cd > 0L) {
     cat("  dropped: ", rd, " rows, ", cd, " cols\n", sep = "")
   }

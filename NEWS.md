@@ -9,8 +9,11 @@ First release.
   matrices, a tidy long form, and comparison statistics.
 * `breed()` aligns the two matrices on shared row and column names and
   records what was dropped. Names that are `NA` or empty align like any other
-  name; duplicated names are kept when both name vectors are identical and
-  raise an error otherwise.
+  name. Repeated names are kept when both name vectors are identical;
+  otherwise a repeated name that both matrices share raises an error, and one
+  that only a single matrix carries is dropped and reported.
+* `row_order` and `col_order` take a permutation of the labels and name the
+  repeated ones when an axis has labels that are not unique.
 * The comparison statistics of a clutch use the cells whose two values are
   both finite. `meta$n_na` and `meta$n_infinite` count the remaining cells,
   and the value ranges in `meta` cover finite values only. `NA` values are

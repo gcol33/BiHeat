@@ -37,7 +37,7 @@
 #' @param na_colour Fill for `NA` cells.
 #' @param row_order,col_order Optional character vectors giving manual row /
 #'   column orders. Must be permutations of the clutch's row / column
-#'   labels.
+#'   labels, which have to be unique on that axis.
 #' @param xlab,ylab,title Axis and plot titles.
 #' @param subtitle,caption Optional plot subtitle and caption strings.
 #' @param show_key Logical. If `TRUE` (default), inject a split-tile key

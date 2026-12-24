@@ -63,7 +63,7 @@ to leave a thin gap between neighbouring cells. Default \code{0.04}. Pass
 
 \item{row_order, col_order}{Optional character vectors giving manual row /
 column orders. Must be permutations of the clutch's row / column
-labels.}
+labels, which have to be unique on that axis.}
 
 \item{xlab, ylab, title}{Axis and plot titles.}
 

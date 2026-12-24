@@ -158,11 +158,19 @@ render_clutch <- function(x) {
 #' Returns, for every row (or column) of the clutch in matrix order, the slot
 #' it is drawn in. Without a manual order that is the matrix position itself,
 #' so rows that share a label still get a slot each. A manual order has to
-#' name every label exactly once.
+#' name every label exactly once, and is rejected when labels repeat: it could
+#' not tell the rows behind a repeated label apart.
 #'
 #' @keywords internal
 display_slots <- function(levels, order, arg, what) {
   if (is.null(order)) return(seq_along(levels))
+  dup <- repeated_names(levels)
+  if (length(dup) > 0L) {
+    stop_biheat(sprintf(
+      "`%s` needs unique %s labels, but the clutch repeats some (%s); make the names unique before `breed()`.",
+      arg, what, list_names(dup)
+    ))
+  }
   order <- as.character(order)
   if (length(order) != length(levels) || anyDuplicated(order) > 0L ||
       !setequal(order, levels)) {
