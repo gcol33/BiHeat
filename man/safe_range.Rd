@@ -2,11 +2,11 @@
 % Please edit documentation in R/geom-biheat.R
 \name{safe_range}
 \alias{safe_range}
-\title{Range of a numeric vector, robust to all-\code{NA} input}
+\title{Range of a numeric vector, robust to input without finite values}
 \usage{
 safe_range(x)
 }
 \description{
-Range of a numeric vector, robust to all-\code{NA} input
+Range of a numeric vector, robust to input without finite values
 }
 \keyword{internal}

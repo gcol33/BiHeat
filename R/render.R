@@ -19,24 +19,16 @@ render_clutch <- function(x) {
   row_levels <- attr(x$data, "row_levels")
   col_levels <- attr(x$data, "col_levels")
 
-  if (!is.null(cfg$row_order)) {
-    if (!setequal(cfg$row_order, row_levels)) {
-      stop_biheat("`row_order` must be a permutation of the clutch's row labels.")
-    }
-    row_levels <- as.character(cfg$row_order)
-  }
-  if (!is.null(cfg$col_order)) {
-    if (!setequal(cfg$col_order, col_levels)) {
-      stop_biheat("`col_order` must be a permutation of the clutch's column labels.")
-    }
-    col_levels <- as.character(cfg$col_order)
-  }
+  row_slot <- display_slots(row_levels, cfg$row_order, "row_order", "row")
+  col_slot <- display_slots(col_levels, cfg$col_order, "col_order", "column")
+  row_levels[row_slot] <- row_levels
+  col_levels[col_slot] <- col_levels
 
   # Columns run left to right, rows top to bottom: row 1 sits at y = -1 so a
   # plain upward y axis still reads in matrix order.
   d <- x$data
-  d$x <- match(d$col, col_levels)
-  d$y <- -match(d$row, row_levels)
+  d$x <- col_slot[d$j]
+  d$y <- -row_slot[d$i]
 
   inset <- cfg$cell_inset %||% 0
   tri <- build_triangles(d, split = split, inset = inset)
@@ -44,12 +36,12 @@ render_clutch <- function(x) {
   lower_df <- tri[tri$which == "lower", , drop = FALSE]
 
   if (scale == "shared") {
-    rng <- range(c(x$upper, x$lower), na.rm = TRUE)
+    rng <- finite_range(c(x$upper, x$lower))
     upper_rng <- rng
     lower_rng <- rng
   } else {
-    upper_rng <- range(x$upper, na.rm = TRUE)
-    lower_rng <- range(x$lower, na.rm = TRUE)
+    upper_rng <- finite_range(x$upper)
+    lower_rng <- finite_range(x$lower)
   }
 
   upper_axis <- nice_axis(upper_rng)
@@ -78,7 +70,7 @@ render_clutch <- function(x) {
       limits    = upper_axis$limits,
       breaks    = upper_axis$breaks,
       na.value  = cfg$na_colour,
-      oob       = scales::squish,
+      oob       = squish_all,
       guide     = upper_guide
     ) +
     ggnewscale::new_scale_fill() +
@@ -97,7 +89,7 @@ render_clutch <- function(x) {
       limits    = lower_axis$limits,
       breaks    = lower_axis$breaks,
       na.value  = cfg$na_colour,
-      oob       = scales::squish,
+      oob       = squish_all,
       guide     = lower_guide
     ) +
     ggplot2::scale_x_continuous(
@@ -156,6 +148,26 @@ render_clutch <- function(x) {
     p <- inject_key_glyph(p, spec)
   }
   p
+}
+
+#' Display slot of each matrix row or column
+#'
+#' Returns, for every row (or column) of the clutch in matrix order, the slot
+#' it is drawn in. Without a manual order that is the matrix position itself,
+#' so rows that share a label still get a slot each. A manual order has to
+#' name every label exactly once.
+#'
+#' @keywords internal
+display_slots <- function(levels, order, arg, what) {
+  if (is.null(order)) return(seq_along(levels))
+  order <- as.character(order)
+  if (length(order) != length(levels) || anyDuplicated(order) > 0L ||
+      !setequal(order, levels)) {
+    stop_biheat(sprintf(
+      "`%s` must be a permutation of the clutch's %s labels.", arg, what
+    ))
+  }
+  match(levels, order)
 }
 
 #' Axis title element for an optional label

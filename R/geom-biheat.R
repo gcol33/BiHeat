@@ -118,6 +118,14 @@ GeomBiheat <- ggplot2::ggproto(
                             c("x", "y"), "geom_biheat")
   },
 
+  # Resolved once for the whole layer, so every facet panel maps a value to
+  # the same colour.
+  setup_params = function(data, params) {
+    params$upper_range <- params$upper_range %||% safe_range(data$upper)
+    params$lower_range <- params$lower_range %||% safe_range(data$lower)
+    params
+  },
+
   setup_data = function(data, params) {
     data$width <- fill_extent(data$width, params$width, data$x)
     data$height <- fill_extent(data$height, params$height, data$y)
@@ -187,9 +195,8 @@ fill_extent <- function(aes_value, param, position) {
   out
 }
 
-#' Range of a numeric vector, robust to all-`NA` input
+#' Range of a numeric vector, robust to input without finite values
 #' @keywords internal
 safe_range <- function(x) {
-  if (!any(!is.na(x))) return(c(0, 1))
-  range(x, na.rm = TRUE)
+  finite_range(x, empty = c(0, 1))
 }

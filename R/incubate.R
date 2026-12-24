@@ -111,8 +111,14 @@ incubate <- function(x,
   )
   new_config <- new_config[!vapply(new_config, is.null, logical(1L))]
 
-  if (!is.null(upper_name)) x$upper_name <- upper_name
-  if (!is.null(lower_name)) x$lower_name <- lower_name
+  if (!is.null(upper_name)) {
+    x$upper_name <- upper_name
+    attr(x$data, "upper_name") <- upper_name
+  }
+  if (!is.null(lower_name)) {
+    x$lower_name <- lower_name
+    attr(x$data, "lower_name") <- lower_name
+  }
 
   x$config <- utils::modifyList(x$config %||% list(), new_config)
   x
