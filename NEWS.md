@@ -7,6 +7,16 @@ First release.
 * `breed()`, `incubate()` and `plot()` expose the same drawing as a
   three-stage lifecycle around a `clutch` object, which carries the aligned
   matrices, a tidy long form, and comparison statistics.
+* `breed()` aligns the two matrices on shared row and column names and
+  records what was dropped. Names that are `NA` or empty align like any other
+  name; duplicated names are kept when both name vectors are identical and
+  raise an error otherwise.
+* The comparison statistics of a clutch use the cells whose two values are
+  both finite. `meta$n_na` and `meta$n_infinite` count the remaining cells,
+  and the value ranges in `meta` cover finite values only. `NA` values are
+  drawn in `na_colour`; `-Inf` and `Inf` take the two ends of the palette.
+* The panel of `biheat()` ends at the edge of the outermost cells, so the
+  axis labels sit next to the rows and columns they name.
 * `switch_sides()`, `straighten()`, `bothways()` and `comes_out()` operate
   clutch-in, clutch-out.
 * `geom_biheat()` draws split cells as a ggplot2 layer. Each triangle carries
