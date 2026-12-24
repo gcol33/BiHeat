@@ -105,3 +105,45 @@ test_that("geom_biheat() uses one colour range across facet panels", {
   expect_false(identical(toupper(fills[[1L]][2L]), "#FF0000"))
   expect_equal(fills[[1L]][3:4], fills[[2L]][3:4])
 })
+
+test_that("names that are NA or empty align like any other name", {
+  a <- matrix(1:6, 3, 2, dimnames = list(c("a", NA, "c"), c("x", "")))
+  b <- a[c(2, 3, 1), c(2, 1)] * 10
+  cl <- breed(a, b)
+
+  expect_equal(rownames(cl$upper), c("a", NA, "c"))
+  expect_equal(colnames(cl$lower), c("x", ""))
+  expect_equal(unname(cl$lower), unname(a) * 10)
+  expect_equal(cl$align_report$rows_kept, 3L)
+
+  extra <- rbind(b, d = c(0, 0))
+  cl <- breed(a, extra)
+  expect_equal(unname(cl$lower), unname(a) * 10)
+  expect_equal(cl$align_report$rows_dropped_b, "d")
+  expect_no_error(draw_quietly(plot(cl)))
+})
+
+test_that("comparison statistics use the cells that are finite on both sides", {
+  u <- matrix(c(1, 2, -Inf, Inf, 3, NA, 5, 6), 2, 4)
+  l <- matrix(c(2, 3, 0, 0, 4, 9, 6, Inf), 2, 4)
+  meta <- breed(u, l)$meta
+
+  expect_equal(meta$n_cells, 8L)
+  expect_equal(meta$n_finite, 4L)
+  expect_equal(meta$n_na, 1L)
+  expect_equal(meta$n_infinite, 3L)
+  expect_equal(meta$upper_range, c(1, 6))
+  expect_equal(meta$lower_range, c(0, 9))
+  expect_equal(meta$shared_range, c(0, 9))
+  expect_equal(meta$pearson, 1)
+  expect_equal(meta$rmse, 1)
+  expect_equal(meta$mae, 1)
+
+  expect_output(print(breed(u, l)), "4 finite / 8 total \\(1 NA, 3 infinite\\)")
+  expect_output(print(breed(l[, 1:3], l[, 1:3])), "\\(0 NA\\)")
+
+  swapped <- switch_sides(breed(u, l))
+  expect_equal(attr(plot(swapped), "clutch_spec")$upper_range, c(0, 9))
+  expect_equal(attr(plot(swapped, scale = "shared"), "clutch_spec")$lower_range,
+               c(0, 9))
+})

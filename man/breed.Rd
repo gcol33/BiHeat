@@ -30,8 +30,8 @@ A \code{clutch}: a list with \code{upper}, \code{lower}, \code{data}, \code{meta
 \description{
 Combines two matrices into a \code{clutch}: aligns them on overlapping row /
 column names when both carry dimnames, computes a compact set of
-comparison statistics (Pearson and Spearman correlations, RMSE, MAE, NA
-counts, value ranges), and stores the aligned matrices alongside a tidy
+comparison statistics (Pearson and Spearman correlations, RMSE, MAE, counts
+of \code{NA} and infinite cells, value ranges), and stores the aligned matrices alongside a tidy
 long form. The result is the canonical BiHeat input — pass it to
 \code{\link[=incubate]{incubate()}} to set rendering options and then to \code{\link[=plot]{plot()}} to draw, or
 straight to \code{\link[=plot]{plot()}} (or \code{\link[=biheat]{biheat()}}) for defaults.
@@ -51,6 +51,13 @@ vectors are kept as they are.
 
 Pass \code{align = "by_position"} to skip the name-based logic entirely and
 require identical shape.
+
+The statistics in \code{meta} use the cells whose two values are both finite.
+\code{meta$n_na} counts the cells with an \code{NA} or \code{NaN} on either side,
+\code{meta$n_infinite} the remaining cells with \code{-Inf} or \code{Inf}, and
+\code{meta$upper_range}, \code{meta$lower_range} and \code{meta$shared_range} are the
+ranges of the finite values, which are also the ranges the colour scales
+are stretched across.
 }
 \examples{
 set.seed(1)

@@ -2,8 +2,8 @@
 #'
 #' Combines two matrices into a `clutch`: aligns them on overlapping row /
 #' column names when both carry dimnames, computes a compact set of
-#' comparison statistics (Pearson and Spearman correlations, RMSE, MAE, NA
-#' counts, value ranges), and stores the aligned matrices alongside a tidy
+#' comparison statistics (Pearson and Spearman correlations, RMSE, MAE, counts
+#' of `NA` and infinite cells, value ranges), and stores the aligned matrices alongside a tidy
 #' long form. The result is the canonical BiHeat input — pass it to
 #' [incubate()] to set rendering options and then to [plot()] to draw, or
 #' straight to [plot()] (or [biheat()]) for defaults.
@@ -21,6 +21,13 @@
 #'
 #' Pass `align = "by_position"` to skip the name-based logic entirely and
 #' require identical shape.
+#'
+#' The statistics in `meta` use the cells whose two values are both finite.
+#' `meta$n_na` counts the cells with an `NA` or `NaN` on either side,
+#' `meta$n_infinite` the remaining cells with `-Inf` or `Inf`, and
+#' `meta$upper_range`, `meta$lower_range` and `meta$shared_range` are the
+#' ranges of the finite values, which are also the ranges the colour scales
+#' are stretched across.
 #'
 #' @param a,b Matrices (or objects coercible via [as.matrix()]). `a` is
 #'   drawn in the upper triangle, `b` in the lower triangle.
@@ -138,13 +145,15 @@ align_matrices <- function(a, b, align = c("intersect", "by_position")) {
     stop_biheat("No overlapping column names between `a` and `b`.")
   }
 
+  # Selected by position: a name that is `NA` or empty identifies its row or
+  # column like any other, but cannot be used as a character subscript.
   if (both_rn) {
-    a <- a[rn, , drop = FALSE]
-    b <- b[rn, , drop = FALSE]
+    a <- a[match(rn, orig_rn_a), , drop = FALSE]
+    b <- b[match(rn, orig_rn_b), , drop = FALSE]
   }
   if (both_cn) {
-    a <- a[, cn, drop = FALSE]
-    b <- b[, cn, drop = FALSE]
+    a <- a[, match(cn, orig_cn_a), drop = FALSE]
+    b <- b[, match(cn, orig_cn_b), drop = FALSE]
   }
 
   list(
@@ -173,16 +182,25 @@ check_unique_names <- function(names_a, names_b, what) {
 }
 
 #' Comparison statistics between two aligned matrices
+#'
+#' A cell enters the correlations and error measures when both of its values
+#' are finite. Cells with an `NA` or `NaN` on either side are counted in
+#' `n_na`, the remaining cells with an infinite value in `n_infinite`. The
+#' three ranges cover finite values only, so they can serve as colour-scale
+#' limits.
+#'
 #' @keywords internal
 compare_pair <- function(a, b) {
-  finite <- !is.na(a) & !is.na(b)
+  finite  <- is.finite(a) & is.finite(b)
+  missing <- is.na(a) | is.na(b)
   out <- list(
     n_cells      = length(a),
     n_finite     = sum(finite),
-    n_na         = sum(!finite),
-    upper_range  = if (any(!is.na(a))) range(a, na.rm = TRUE) else c(NA_real_, NA_real_),
-    lower_range  = if (any(!is.na(b))) range(b, na.rm = TRUE) else c(NA_real_, NA_real_),
-    shared_range = if (any(!is.na(c(a, b)))) range(c(a, b), na.rm = TRUE) else c(NA_real_, NA_real_)
+    n_na         = sum(missing),
+    n_infinite   = sum(!finite & !missing),
+    upper_range  = finite_range(a),
+    lower_range  = finite_range(b),
+    shared_range = finite_range(c(a, b))
   )
   if (sum(finite) >= 2L) {
     av <- as.vector(a)[as.vector(finite)]
@@ -214,8 +232,12 @@ print.clutch <- function(x, ...) {
   }
 
   meta <- x$meta
+  not_finite <- paste0(meta$n_na, " NA")
+  if (meta$n_infinite > 0L) {
+    not_finite <- paste0(not_finite, ", ", meta$n_infinite, " infinite")
+  }
   cat("  cells: ", meta$n_finite, " finite / ",
-      meta$n_cells, " total (", meta$n_na, " NA)\n", sep = "")
+      meta$n_cells, " total (", not_finite, ")\n", sep = "")
   if (!is.null(meta$pearson)) {
     fmt <- function(v) formatC(v, digits = 3, format = "g")
     cat("  pearson: ", fmt(meta$pearson),

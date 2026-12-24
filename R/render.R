@@ -36,12 +36,11 @@ render_clutch <- function(x) {
   lower_df <- tri[tri$which == "lower", , drop = FALSE]
 
   if (scale == "shared") {
-    rng <- finite_range(c(x$upper, x$lower))
-    upper_rng <- rng
-    lower_rng <- rng
+    upper_rng <- x$meta$shared_range
+    lower_rng <- x$meta$shared_range
   } else {
-    upper_rng <- finite_range(x$upper)
-    lower_rng <- finite_range(x$lower)
+    upper_rng <- x$meta$upper_range
+    lower_rng <- x$meta$lower_range
   }
 
   upper_axis <- nice_axis(upper_rng)
